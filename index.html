@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bike tire pressure calculator based on the breakpoint-pressure model." />
+    <title>Tire pressure calculator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%232563eb' stroke-width='14'/></svg>" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>Tire pressure calculator</h1>
+        <p class="lede">Front and rear pressure for your weight, tires, surface and speed.</p>
+      </header>
+
+      <section id="results" class="results" aria-live="polite"></section>
+
+      <form id="form" class="grid" autocomplete="off">
+        <section class="card">
+          <h2>Rider &amp; bike</h2>
+          <label>System weight (rider + bike + gear)
+            <span class="unit-input"><input name="weight" type="number" min="30" max="250" step="0.5" value="85" required /><span>kg</span></span>
+          </label>
+          <label>Bike type
+            <select name="bikeType">
+              <option value="ROAD">Road</option>
+              <option value="GRAVEL">Gravel</option>
+              <option value="MOUNTAIN">Mountain</option>
+              <option value="TRI_TT_TRACK">Tri / TT / Track</option>
+            </select>
+          </label>
+          <label>Wheel size
+            <select name="diameter">
+              <option value="700C">700C / 29er (622)</option>
+              <option value="650B">650B / 27.5" (584)</option>
+              <option value="650C">650C (571)</option>
+              <option value="26in">26" (559)</option>
+            </select>
+          </label>
+          <label>Average speed
+            <span class="unit-input"><input name="speed" type="number" min="5" max="70" step="0.5" value="30" required /><span>km/h</span></span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Tires &amp; surface</h2>
+          <label>Surface
+            <select name="surface">
+              <option value="NEW_PAVEMENT">New pavement</option>
+              <option value="WORN_PAVEMENT" selected>Worn pavement</option>
+              <option value="POOR_PAVEMENT">Poor pavement / chipseal</option>
+              <option value="COBBLESTONE">Cobblestones</option>
+              <option value="CAT1_GRAVEL">Gravel, cat 1 (smooth, hardpacked)</option>
+              <option value="CAT2_GRAVEL">Gravel, cat 2</option>
+              <option value="CAT3_GRAVEL">Gravel, cat 3</option>
+              <option value="CAT4_GRAVEL">Gravel, cat 4 (chunky, rough)</option>
+              <option value="TRACK_INDOOR_WOOD">Track, indoor wood</option>
+              <option value="TRACK_OUTDOOR_CONCRETE">Track, outdoor concrete</option>
+            </select>
+          </label>
+          <label>Tire casing
+            <select name="casing">
+              <option value="HIGH_PERFORMANCE">High performance</option>
+              <option value="MID_RANGE">Mid-range</option>
+              <option value="PUNCTURE_RESISTANT">Puncture resistant</option>
+            </select>
+          </label>
+          <label>Rim &amp; tube setup
+            <select name="setup">
+              <option value="hooked_tubeless">Tubeless, hooked rim</option>
+              <option value="hookless_tubeless">Tubeless, hookless rim</option>
+              <option value="latex_tube">Latex tube</option>
+              <option value="butyl_tube">Butyl tube</option>
+            </select>
+          </label>
+          <label>Width input
+            <select name="widthMode">
+              <option value="label">Sidewall width + rim width</option>
+              <option value="measured">Measured width (calipers)</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card wheels">
+          <h2>Wheels</h2>
+          <div class="wheel-cols">
+            <fieldset data-wheel="front">
+              <legend>Front</legend>
+              <label class="mode-label">Tire width (sidewall)
+                <span class="unit-input"><input name="frontNominal" type="number" min="18" max="131" step="1" value="28" /><span>mm</span></span>
+              </label>
+              <label class="mode-label">Inner rim width
+                <span class="unit-input"><input name="frontRim" type="number" min="10" max="100" step="0.5" placeholder="auto" /><span>mm</span></span>
+              </label>
+              <label class="mode-measured">Measured width
+                <span class="unit-input"><input name="frontMeasured" type="number" min="18" max="132" step="0.1" value="29" /><span>mm</span></span>
+              </label>
+              <label>Max pressure (optional)
+                <span class="unit-input"><input name="frontMax" type="number" min="1" max="15" step="0.1" placeholder="—" /><span>bar</span></span>
+              </label>
+            </fieldset>
+            <fieldset data-wheel="rear">
+              <legend>Rear <label class="inline"><input name="rearSame" type="checkbox" checked /> same as front</label></legend>
+              <div class="rear-fields">
+                <label class="mode-label">Tire width (sidewall)
+                  <span class="unit-input"><input name="rearNominal" type="number" min="18" max="131" step="1" value="28" /><span>mm</span></span>
+                </label>
+                <label class="mode-label">Inner rim width
+                  <span class="unit-input"><input name="rearRim" type="number" min="10" max="100" step="0.5" placeholder="auto" /><span>mm</span></span>
+                </label>
+                <label class="mode-measured">Measured width
+                  <span class="unit-input"><input name="rearMeasured" type="number" min="18" max="132" step="0.1" value="29" /><span>mm</span></span>
+                </label>
+                <label>Max pressure (optional)
+                  <span class="unit-input"><input name="rearMax" type="number" min="1" max="15" step="0.1" placeholder="—" /><span>bar</span></span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Temperature</h2>
+          <p class="hint">Pumping somewhere colder or warmer than the ride? Tire pressure shifts with temperature.</p>
+          <label>Where you pump
+            <span class="unit-input"><input name="pumpTemp" type="number" min="-30" max="50" step="1" value="20" /><span>°C</span></span>
+          </label>
+          <label>During the ride
+            <span class="unit-input"><input name="rideTemp" type="number" min="-30" max="50" step="1" value="20" /><span>°C</span></span>
+          </label>
+        </section>
+      </form>
+
+      <footer>
+        <p>Breakpoint-pressure model. Always stay within your tire's and rim's rated limits. Treat this as a starting point and adjust by feel.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
